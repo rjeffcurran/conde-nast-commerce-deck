@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Condé Nast Commerce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cn-black:      #000000;
+      --cn-white:      #FFFFFF;
+      --cn-warm-ivory: #F8F5F0;
+      --cn-warm-rule:  #C8B89A;
+      --cn-mid-gray:   #6B6B6B;
+      --cn-light-gray: #E8E4DF;
+      --cn-accent-gold:#9B7D47;
+      --font-serif:    'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-sans:     'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --px: clamp(48px, 8vw, 110px);
+      --py: clamp(40px, 6vh, 72px);
+    }
+
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background: var(--cn-black);
+    }
+
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      padding: var(--py) var(--px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+    .slide.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* Backgrounds */
+    .bg-black  { background: var(--cn-black); }
+    .bg-ivory  { background: var(--cn-warm-ivory); }
+    .bg-white  { background: var(--cn-white); }
+
+    /* Typography */
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cn-mid-gray);
+    }
+    .eyebrow-light { color: rgba(255,255,255,0.5); }
+
+    .rule {
+      display: block;
+      width: 56px;
+      height: 1px;
+      background: var(--cn-warm-rule);
+      margin: 16px 0;
+      border: none;
+    }
+    .rule-white { background: rgba(255,255,255,0.25); }
+    .rule-center { margin-left: auto; margin-right: auto; }
+
+    .headline-xl {
+      font-family: var(--font-serif);
+      font-size: clamp(52px, 7vw, 88px);
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--cn-black);
+    }
+    .headline-xl.light { color: var(--cn-white); }
+
+    .headline-lg {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--cn-black);
+    }
+    .headline-lg.light { color: var(--cn-white); }
+
+    .headline-md {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--cn-black);
+    }
+    .headline-md.light { color: var(--cn-white); }
+
+    .stat {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(52px, 6vw, 76px);
+      font-weight: 400;
+      color: var(--cn-accent-gold);
+      line-height: 1;
+    }
+
+    .body-text {
+      font-family: var(--font-sans);
+      font-size: clamp(13px, 1.1vw, 15px);
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--cn-mid-gray);
+    }
+    .body-text + .body-text { margin-top: 14px; }
+    .body-text.light { color: rgba(255,255,255,0.72); }
+
+    .caption {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--cn-mid-gray);
+    }
+    .caption.light { color: rgba(255,255,255,0.45); }
+
+    /* Wordmark */
+    .cn-wordmark {
+      position: absolute;
+      top: 24px;
+      left: var(--px);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--cn-white);
+      z-index: 10;
+    }
+    .cn-wordmark.dark { color: var(--cn-black); }
+
+    /* Layout helpers */
+    .two-col {
+      display: grid;
+      gap: clamp(32px, 5vw, 72px);
+      flex: 1;
+      align-items: center;
+    }
+    .two-col-55 { grid-template-columns: 55fr 45fr; }
+    .two-col-50 { grid-template-columns: 1fr 1fr; }
+    .two-col-40 { grid-template-columns: 40fr 60fr; }
+
+    .center-col {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .center-col .body-text { text-align: left; }
+
+    .col { display: flex; flex-direction: column; justify-content: center; }
+
+    /* ─── SLIDE 01 — Cover ─── */
+    #s01 .cover-inner {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0;
+    }
+    #s01 .cover-year {
+      position: absolute;
+      bottom: var(--py);
+      right: var(--px);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 13px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ─── SLIDE 02 — Opportunity ─── */
+    #s02 .stat-block { margin-bottom: clamp(10px, 1.6vh, 20px); }
+    #s02 .stat { font-size: clamp(40px, 5vw, 60px); }
+    #s02 .stat-label {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--cn-mid-gray);
+      margin-top: 2px;
+    }
+    #s02 .col-divider {
+      width: 1px;
+      background: var(--cn-light-gray);
+      align-self: stretch;
+    }
+    #s02 .headline-lg { font-size: clamp(24px, 2.8vw, 38px); }
+
+    /* ─── SLIDE 03 — Publications ─── */
+    #s03 .pub-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(20px, 2.5vw, 40px) clamp(24px, 3vw, 48px);
+      margin-top: clamp(16px, 2vh, 28px);
+    }
+    #s03 .pub-grid-row2 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(20px, 2.5vw, 40px) clamp(24px, 3vw, 48px);
+      max-width: 75%;
+      margin-top: clamp(16px, 2vh, 24px);
+    }
+    .pub-card { display: flex; flex-direction: column; }
+    .pub-name {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(16px, 1.6vw, 22px);
+      font-weight: 400;
+      color: var(--cn-black);
+      margin-bottom: 8px;
+    }
+    .pub-rule {
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--cn-light-gray);
+      margin-bottom: 8px;
+    }
+    .pub-reach {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--cn-accent-gold);
+      margin-bottom: 4px;
+    }
+    .pub-desc {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--cn-mid-gray);
+    }
+
+    /* ─── SLIDE 04 — The Model ─── */
+    #s04 .cpc-display {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(64px, 8vw, 96px);
+      font-weight: 400;
+      color: var(--cn-white);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    /* ─── SLIDE 05 — Campaign Controls ─── */
+    #s05 .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(20px, 2.5vh, 36px) clamp(32px, 5vw, 72px);
+      margin-top: clamp(16px, 2vh, 24px);
+    }
+    .feature-item { display: flex; flex-direction: column; gap: 4px; }
+    .feature-num {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      color: var(--cn-warm-rule);
+    }
+    .feature-name {
+      font-family: var(--font-serif);
+      font-size: clamp(16px, 1.5vw, 20px);
+      font-weight: 400;
+      color: var(--cn-black);
+    }
+    .feature-desc {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--cn-mid-gray);
+      line-height: 1.55;
+    }
+
+    /* ─── SLIDE 06 — Targeting ─── */
+    #s06 .target-cards {
+      display: flex;
+      gap: clamp(24px, 3vw, 48px);
+      margin-top: clamp(16px, 2vh, 28px);
+      flex: 1;
+      align-items: flex-start;
+    }
+    .target-card {
+      flex: 1;
+      border-left: 3px solid var(--cn-black);
+      padding-left: 20px;
+    }
+    .target-card-title {
+      font-family: var(--font-serif);
+      font-size: clamp(18px, 1.6vw, 22px);
+      font-weight: 400;
+      color: var(--cn-black);
+      margin-bottom: 10px;
+    }
+    .target-card-body {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--cn-mid-gray);
+    }
+    #s06 .target-note {
+      border-top: 1px solid var(--cn-light-gray);
+      border-bottom: 1px solid var(--cn-light-gray);
+      padding: 14px 0;
+      margin-top: clamp(16px, 2vh, 28px);
+    }
+
+    /* ─── SLIDE 07 — Self-Serve ─── */
+    .step-list { display: flex; flex-direction: column; gap: clamp(16px, 2vh, 24px); margin-top: 16px; }
+    .step-item { display: flex; gap: 18px; align-items: flex-start; }
+    .step-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(22px, 2.2vw, 28px);
+      color: var(--cn-warm-rule);
+      line-height: 1;
+      min-width: 28px;
+      margin-top: 2px;
+    }
+    .step-content { display: flex; flex-direction: column; gap: 3px; }
+    .step-title {
+      font-family: var(--font-serif);
+      font-size: clamp(16px, 1.5vw, 19px);
+      color: var(--cn-black);
+    }
+    .step-desc {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--cn-mid-gray);
+      line-height: 1.55;
+    }
+
+    /* Mock UI panel */
+    .mock-ui {
+      background: var(--cn-white);
+      border: 1px solid var(--cn-light-gray);
+      padding: clamp(20px, 2.5vw, 32px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .mock-field-label {
+      font-family: var(--font-sans);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cn-mid-gray);
+      margin-bottom: 6px;
+    }
+    .mock-input {
+      height: 32px;
+      background: var(--cn-warm-ivory);
+      border: 1px solid var(--cn-light-gray);
+      width: 100%;
+    }
+    .mock-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .mock-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .mock-pill {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 400;
+      padding: 4px 12px;
+      border: 1px solid var(--cn-light-gray);
+      color: var(--cn-mid-gray);
+    }
+    .mock-btn {
+      background: var(--cn-black);
+      color: var(--cn-white);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      text-align: center;
+      margin-top: 4px;
+      align-self: flex-start;
+    }
+
+    /* ─── SLIDE 08 — Reporting ─── */
+    .metric-row {
+      display: flex;
+      gap: clamp(20px, 3vw, 40px);
+      margin-top: clamp(12px, 1.5vh, 20px);
+      margin-bottom: clamp(16px, 2vh, 28px);
+    }
+    .metric-item { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+    .metric-label {
+      font-family: var(--font-sans);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cn-mid-gray);
+    }
+    .metric-rule {
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--cn-light-gray);
+    }
+    .metric-abbr {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(28px, 3vw, 40px);
+      color: var(--cn-accent-gold);
+      line-height: 1;
+    }
+
+    /* ─── SLIDE 09 — Technical ─── */
+    #s09 .tech-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-top: clamp(16px, 2vh, 28px);
+      flex: 1;
+    }
+    .tech-cell {
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: clamp(16px, 2vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tech-cell-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(16px, 1.5vw, 20px);
+      color: var(--cn-white);
+    }
+    .tech-cell-desc {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.55;
+    }
+
+    /* ─── SLIDE 10 — Why CN ─── */
+    #s10 .editorial-body {
+      font-family: var(--font-sans);
+      font-size: clamp(14px, 1.2vw, 17px);
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--cn-mid-gray);
+      text-align: center;
+    }
+    #s10 .editorial-body + .editorial-body { margin-top: 20px; }
+    #s10 .tagline {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cn-black);
+      text-align: center;
+      margin-top: clamp(20px, 3vh, 32px);
+    }
+
+    /* ─── SLIDE 11 — Getting Started ─── */
+    .contact-block {
+      border-top: 3px solid var(--cn-black);
+      padding-top: clamp(20px, 2.5vh, 28px);
+    }
+    .contact-email {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(18px, 1.8vw, 24px);
+      color: var(--cn-black);
+      margin-top: 12px;
+    }
+    .contact-sub {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--cn-light-gray);
+    }
+    .signin-link {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--cn-black);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ─── SLIDE 08 new — Campaign Dashboard ─── */
+    .budget-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--cn-light-gray); margin: clamp(12px,1.8vh,20px) 0; }
+    .budget-tile { background: var(--cn-white); padding: clamp(12px,1.5vw,20px); display: flex; flex-direction: column; gap: 4px; }
+    .budget-tile-label { font-family: var(--font-sans); font-size: 9px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cn-mid-gray); }
+    .budget-tile-value { font-family: var(--font-serif); font-size: clamp(18px,2vw,26px); font-weight: 400; color: var(--cn-black); }
+    .chart-legend { display: flex; gap: 20px; margin-top: 10px; flex-wrap: wrap; }
+    .chart-legend-item { display: flex; align-items: center; gap: 6px; font-family: var(--font-sans); font-size: 10px; font-weight: 300; color: var(--cn-mid-gray); }
+    .chart-legend-line { width: 16px; height: 2px; display: inline-block; }
+
+    /* ─── Navigation ─── */
+    .slide-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .slide-nav:hover { opacity: 1; }
+    .nav-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cn-mid-gray);
+      padding: 8px 12px;
+    }
+    .nav-btn.light-nav { color: rgba(255,255,255,0.45); }
+    .slide-counter {
+      font-family: var(--font-sans);
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--cn-mid-gray);
+    }
+    .slide-counter.light-nav { color: rgba(255,255,255,0.35); }
+
+    .progress-bar {
+      position: fixed;
+      bottom: 0; left: 0;
+      height: 2px;
+      background: var(--cn-black);
+      transition: width 0.4s ease, background 0.45s ease;
+      z-index: 101;
+      pointer-events: none;
+    }
+    .progress-bar.on-dark { background: var(--cn-warm-rule); }
+  </style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- ════════════════════════════════════════
+       SLIDE 01 — COVER
+  ════════════════════════════════════════ -->
+  <div class="slide active bg-black" id="s01" data-dark="true">
+    <span class="cn-wordmark">Condé Nast</span>
+    <div class="cover-inner">
+      <span class="eyebrow eyebrow-light">Introducing</span>
+      <hr class="rule rule-white" style="margin: 18px auto;" />
+      <h1 class="headline-xl light">Condé Nast Commerce</h1>
+      <hr class="rule rule-white" style="margin: 18px auto;" />
+      <p class="body-text light" style="max-width: 480px; text-align: center;">Self-serve affiliate campaign management across Condé Nast's premium editorial network.</p>
+    </div>
+    <span class="cover-year">2026</span>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SLIDE 02 — THE OPPORTUNITY
+  ════════════════════════════════════════ -->
+  <div class="slide bg-ivory" id="s02">
+    <div class="two-col two-col-55" style="flex:1;">
+      <div class="col">
+        <span class="eyebrow">The Network</span>
+        <hr class="rule" />
+        <div class="stat-block">
+          <div class="stat">58M</div>
+          <div class="stat-label">combined monthly visits</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat">7</div>
+          <div class="stat-label">iconic publications</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat">#1</div>
+          <div class="stat-label">in luxury lifestyle reach</div>
+        </div>
+      </div>
+      <div class="col-divider"></div>
+      <div class="col">
+        <h2 class="headline-lg" style="max-width: 420px;">Direct access to the audiences that define culture.</h2>
+        <hr class="rule" />
+        <p class="body-text">Vogue. GQ. Wired. Vanity Fair. Bon Appétit. Architectural Digest. Condé Nast Traveler. These are not just publications — they are the trusted voices your customers read before they buy.</p>
+        <p class="body-text" style="margin-top:14px;">For the first time, brands can commission CPC placements across this entire network directly — no agency, no intermediary, no guesswork.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SLIDE 03 — THE PUBLICATIONS
+  ════════════════════════════════════════ -->
+  <div class="slide bg-white" id="s03">
+    <span class="eyebrow">Publication Network</span>
+    <h2 class="headline-lg" style="margin-top:8px;">Seven voices. One platform.</h2>
+    <div class="pub-grid">
+      <div class="pub-card">
+        <span class="pub-name">Vogue</span>
+        <span class="pub-rule"></span>
+        <span class="pub-reach">~12M monthly visits</span>
+        <span class="pub-desc">Fashion, beauty, culture</span>
+      </div>
+      <div class="pub-card">
+        <span class="pub-name">GQ</span>
+        <span class="pub-rule"></span>
+        <span class="pub-reach">~8M monthly visits</span>
+        <span class="pub-desc">Men's style &amp; culture</span>
+      </div>
+      <div class="pub-card">
+        <span class="pub-name">Wired</span>
+        <span class="pub-rule"></span>
+        <span class="pub-reach">~9M monthly visits</span>
+        <span class="pub-desc">Technology &amp; culture</span>
+      </div>
+      <div class="pub-card">
+        <span class="pub-name">Vanity Fair</span>
+        <span class="pub-rule"></span>
+        <span class="pub-reach">~7M monthly visits</span>
+        <span class="pub-desc">Politics, culture, entertainment</span>
+      </div>
+    </div>
+    <div class="pub-grid-row2">
+      <div class="pub-card">
+        <span class="pub-name">Bon Appétit</span>
+        <span class="pub-rule"></span>
+        <span class="pub-reach">~6M monthly visits</span>
+        <span class="pub-desc">Food, dining, lifestyle</span>
+      </div>
+      <div class="pub-card">
+        <span class="pub-name">Architectural Digest</span>
+        <span class="pub-rule"></span>
+        <span class="pub-reach">~8M monthly visits</span>
+        <span class="pub-desc">Interiors, design, luxury</span>
+      </div>
+      <div class="pub-card">
+        <span class="pub-name">CN Traveler</span>
+        <span class="pub-rule"></span>
+        <span class="pub-reach">~8M monthly visits</span>
+        <span class="pub-desc">Travel, hospitality, luxury</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SLIDE 04 — THE MODEL
+  ════════════════════════════════════════ -->
+  <div class="slide bg-black" id="s04" data-dark="true">
+    <div class="two-col two-col-55" style="flex:1;">
+      <div class="col">
+        <span class="eyebrow eyebrow-light">How It Works</span>
+        <hr class="rule rule-white" />
+        <h2 class="headline-lg light">Pay per click.<br>Nothing else.</h2>
+        <hr class="rule rule-white" />
+        <p class="body-text light">Condé Nast Commerce runs on a pure CPC model. You set your bid. You set your budget. Traffic delivers across the network. You pay only when a reader clicks through to your site.</p>
+        <p class="body-text light" style="margin-top:14px;">No CPM floors. No impression minimums. No agency commissions. Your spend is tied directly to performance — measured, transparent, and fully in your control.</p>
+      </div>
+      <div class="col" style="align-items:center; text-align:center;">
+        <span class="eyebrow eyebrow-light" style="margin-bottom:16px;">Your Investment</span>
+        <div class="cpc-display">CPC</div>
+        <span class="caption light">Cost Per Click — billed only on delivery</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SLIDE 05 — CAMPAIGN CONTROLS
+  ════════════════════════════════════════ -->
+  <div class="slide bg-ivory" id="s05">
+    <span class="eyebrow">Campaign Management</span>
+    <h2 class="headline-lg" style="margin-top:8px; max-width:520px;">Built for precision.<br>Designed for simplicity.</h2>
+    <hr class="rule" />
+    <p class="body-text" style="max-width:600px;">Every control you need to run a disciplined, high-performance affiliate campaign — without the overhead of a managed buy. Targeting is set at creation and locked after launch, ensuring clean comparable data.</p>
+    <div class="feature-grid">
+      <div class="feature-item">
+        <span class="feature-num">01</span>
+        <span class="feature-name">Full Network Distribution</span>
+        <span class="feature-desc">No taxonomy to learn. No inventory IDs to manage. Set a bid and your campaign distributes automatically across all 7 CN properties.</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-num">02</span>
+        <span class="feature-name">Geographic Targeting</span>
+        <span class="feature-desc">Commission traffic by country — target the markets where your customers live and buy.</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-num">03</span>
+        <span class="feature-name">Device Targeting</span>
+        <span class="feature-desc">Desktop, mobile, or both — reach CN readers wherever they consume editorial content.</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-num">04</span>
+        <span class="feature-name">Budget Controls</span>
+        <span class="feature-desc">Daily cap and lifetime total — two clean guardrails that keep pacing predictable and spend accountable.</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-num">05</span>
+        <span class="feature-name">Platform Quality Standards</span>
+        <span class="feature-desc">Frequency and click quality are managed at the platform level — your budget is protected from repeat charges automatically.</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-num">06</span>
+        <span class="feature-name">Publication-Level Reporting</span>
+        <span class="feature-desc">See exactly how your budget performs across Vogue, GQ, Wired, and every CN property — clicks, spend, and EPC by title.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SLIDE 06 — SELF-SERVE PLATFORM
+  ════════════════════════════════════════ -->
+  <div class="slide bg-ivory" id="s07">
+    <div class="two-col two-col-50" style="flex:1; align-items:stretch;">
+      <div class="col" style="justify-content:flex-start; padding-top:4px;">
+        <span class="eyebrow">The Platform</span>
+        <h2 class="headline-lg" style="margin-top:8px; max-width:340px;">Create your first campaign in under ten minutes.</h2>
+        <hr class="rule" />
+        <div class="step-list">
+          <div class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-content">
+              <span class="step-title">Create an account</span>
+              <span class="step-desc">Apply for advertiser access, accept terms, and you're in.</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-content">
+              <span class="step-title">Build your campaign</span>
+              <span class="step-desc">Set your bid, budget, targeting parameters, and schedule in one guided form.</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-content">
+              <span class="step-title">Submit for review</span>
+              <span class="step-desc">The Condé Nast team reviews and approves within 24 hours.</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">4</span>
+            <div class="step-content">
+              <span class="step-title">Go live</span>
+              <span class="step-desc">Your campaign enters the network and starts delivering immediately upon approval.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col" style="justify-content:center; align-items:center; display:flex;">
+        <img src="screenshot-campaign-create.png" alt="Campaign creation form" style="max-height:calc(100vh - var(--py) * 2 - 20px); max-width:100%; object-fit:contain; border:1px solid var(--cn-light-gray); display:block;" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SLIDE 08 — CAMPAIGN DASHBOARD
+  ════════════════════════════════════════ -->
+  <div class="slide bg-white" id="s08">
+    <div style="display:grid; grid-template-columns: 28fr 72fr; gap:clamp(32px,4vw,60px); flex:1; align-items:center;">
+      <div class="col" style="justify-content:center;">
+        <span class="eyebrow">Live Campaign View</span>
+        <hr class="rule" style="margin-top:14px;" />
+        <h2 class="headline-lg" style="margin-top:0; max-width:280px;">From approval to live in 24 hours.</h2>
+        <hr class="rule" />
+        <p class="body-text">Real-time visibility into budget pacing, clicks, commission, and conversions — updated continuously as traffic flows across CN's properties.</p>
+      </div>
+      <div class="col" style="justify-content:center; align-self:stretch; display:flex; align-items:center;">
+        <img src="screenshot-dashboard.png" alt="Campaign dashboard with live metrics and insights chart" style="width:100%; max-height:calc(100vh - var(--py) * 2 - 20px); object-fit:contain; object-position:left; border:1px solid var(--cn-light-gray); display:block;" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SLIDE 09 — REPORTING & ANALYTICS
+  ════════════════════════════════════════ -->
+  <div class="slide bg-ivory" id="s09r">
+    <div style="display:grid; grid-template-columns: 28fr 72fr; gap:clamp(32px,4vw,60px); flex:1; align-items:center;">
+      <div class="col" style="justify-content:center;">
+        <span class="eyebrow">Performance Intelligence</span>
+        <hr class="rule" style="margin-top:14px;" />
+        <h2 class="headline-lg" style="margin-top:0; max-width:280px;">See exactly where every click comes from.</h2>
+        <hr class="rule" />
+        <p class="body-text">Performance broken out by publication — clicks, conversions, and commission by title. Know whether Vogue or Wired is driving your results, in real time.</p>
+      </div>
+      <div class="col" style="justify-content:center; align-self:stretch; display:flex; align-items:center;">
+        <img src="screenshot-placements.png" alt="Publication-level performance breakdown" style="width:100%; max-height:calc(100vh - var(--py) * 2 - 20px); object-fit:contain; object-position:left; border:1px solid var(--cn-light-gray); display:block;" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SLIDE 09 — TECHNICAL CAPABILITIES
+  ════════════════════════════════════════ -->
+  <div class="slide bg-black" id="s09" data-dark="true">
+    <span class="eyebrow eyebrow-light">For Technical Teams</span>
+    <h2 class="headline-lg light" style="margin-top:8px; max-width:500px;">Enterprise-ready.<br>Self-serve by design.</h2>
+    <hr class="rule rule-white" />
+    <p class="body-text light" style="max-width:580px;">The platform extends beyond the UI — with a full API, conversion tracking infrastructure, and bulk management tools built for teams that operate at scale.</p>
+    <div class="tech-grid">
+      <div class="tech-cell">
+        <span class="tech-cell-title">API Access</span>
+        <span class="tech-cell-desc">Full programmatic access for campaign creation, reporting, and lifecycle management.</span>
+      </div>
+      <div class="tech-cell">
+        <span class="tech-cell-title">Postback URLs</span>
+        <span class="tech-cell-desc">Server-to-server conversion tracking — no pixel, no cookie dependency.</span>
+      </div>
+      <div class="tech-cell">
+        <span class="tech-cell-title">Bulk Upload</span>
+        <span class="tech-cell-desc">Create or update campaigns at scale via .xlsx — built for large-catalog advertisers.</span>
+      </div>
+      <div class="tech-cell">
+        <span class="tech-cell-title">Downloadable Reports</span>
+        <span class="tech-cell-desc">Export performance data in structured formats for direct BI integration.</span>
+      </div>
+      <div class="tech-cell">
+        <span class="tech-cell-title">Traffic Controls</span>
+        <span class="tech-cell-desc">IP address and ISP-level exclusions to block internal traffic and invalid sources.</span>
+      </div>
+      <div class="tech-cell">
+        <span class="tech-cell-title">Placement Blocklists</span>
+        <span class="tech-cell-desc">Exclude specific placements or sources from your campaigns where needed.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SLIDE 10 — WHY CONDÉ NAST
+  ════════════════════════════════════════ -->
+  <div class="slide bg-ivory" id="s10">
+    <div class="center-col">
+      <span class="eyebrow" style="text-align:center; letter-spacing:0.22em;">The CN Difference</span>
+      <hr class="rule rule-center" style="margin:18px auto;" />
+      <h2 class="headline-lg" style="text-align:center; max-width:520px; margin:0 auto;">Not a network.<br>A name.</h2>
+      <hr class="rule rule-center" style="margin:18px auto;" />
+      <p class="editorial-body">Condé Nast's publications have spent decades building the reader relationships that brands want to borrow. These are not audiences assembled by algorithm — they are readers who return, month after month, because they trust what they find here.</p>
+      <p class="editorial-body" style="margin-top:20px;">When your campaign runs across Vogue or Wired or Architectural Digest, it is not simply adjacent to content — it is embedded within the editorial environment that trained the reader to act on what they discover here.</p>
+      <div class="tagline">Seven publications.&ensp;One network.&ensp;Direct access.</div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SLIDE 11 — GETTING STARTED
+  ════════════════════════════════════════ -->
+  <div class="slide bg-white" id="s11">
+    <div class="two-col two-col-40" style="flex:1; align-items:flex-start; padding-top:8px;">
+      <div class="col" style="justify-content:flex-start;">
+        <span class="eyebrow">Launch Your Campaign</span>
+        <h2 class="headline-lg" style="margin-top:8px; max-width:280px;">Ready when you are.</h2>
+        <hr class="rule" />
+        <div class="step-list">
+          <div class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-content">
+              <span class="step-title">Request access</span>
+              <span class="step-desc">Apply for an advertiser account through your CN representative or the self-serve portal.</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-content">
+              <span class="step-title">Build your campaign</span>
+              <span class="step-desc">Set your parameters, configure targeting, and submit for review.</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-content">
+              <span class="step-title">Start delivering</span>
+              <span class="step-desc">Campaigns go live within 24 hours of approval and begin delivering across the CN network.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col" style="justify-content:flex-start; padding-top:4px;">
+        <div class="contact-block">
+          <h3 class="headline-md">Talk to us.</h3>
+          <p class="body-text" style="margin-top:12px;">Whether you're ready to launch or still evaluating options, our team can walk you through the platform and answer any questions about fit, pricing, or technical integration.</p>
+          <div class="contact-email">commerce@condenast.com</div>
+        </div>
+        <div class="contact-sub">
+          <p class="caption" style="color:var(--cn-mid-gray);">Already have an account? <a class="signin-link" href="#">Sign in</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SLIDE 12 — CLOSE
+  ════════════════════════════════════════ -->
+  <div class="slide bg-black" id="s12" data-dark="true">
+    <span class="cn-wordmark">Condé Nast</span>
+    <div class="cover-inner">
+      <hr class="rule rule-white" style="margin: 0 auto 18px;" />
+      <h1 class="headline-xl light" style="text-align:center; line-height:1.1;"><em style="font-style:italic; font-weight:400;">Condé Nast Commerce</em></h1>
+      <hr class="rule rule-white" style="margin: 18px auto;" />
+      <p class="body-text light" style="text-align:center;">commerce@condenast.com</p>
+    </div>
+    <p class="caption light" style="text-align:center; position:absolute; bottom:var(--py); left:0; right:0;">Confidential — For Discussion Purposes Only</p>
+  </div>
+
+</div><!-- /deck -->
+
+<!-- Navigation -->
+<nav class="slide-nav" id="slideNav" aria-label="Presentation navigation">
+  <button class="nav-btn" id="prevBtn" aria-label="Previous slide">← Prev</button>
+  <span class="slide-counter" id="counter">01 — 12</span>
+  <button class="nav-btn" id="nextBtn" aria-label="Next slide">Next →</button>
+</nav>
+<div class="progress-bar" id="progressBar"></div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let current = 0;
+
+  const counter   = document.getElementById('counter');
+  const bar       = document.getElementById('progressBar');
+  const nav       = document.getElementById('slideNav');
+  const prevBtn   = document.getElementById('prevBtn');
+  const nextBtn   = document.getElementById('nextBtn');
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function goto(index) {
+    slides[current].classList.remove('active');
+    current = Math.max(0, Math.min(total - 1, index));
+    slides[current].classList.add('active');
+
+    const isDark = slides[current].dataset.dark === 'true';
+
+    counter.textContent = pad(current + 1) + ' — ' + pad(total);
+    bar.style.width = ((current + 1) / total * 100) + '%';
+
+    if (isDark) {
+      bar.classList.add('on-dark');
+      counter.classList.add('light-nav');
+      prevBtn.classList.add('light-nav');
+      nextBtn.classList.add('light-nav');
+    } else {
+      bar.classList.remove('on-dark');
+      counter.classList.remove('light-nav');
+      prevBtn.classList.remove('light-nav');
+      nextBtn.classList.remove('light-nav');
+    }
+  }
+
+  function advance() { goto(current + 1); }
+  function retreat() { goto(current - 1); }
+
+  prevBtn.addEventListener('click', e => { e.stopPropagation(); retreat(); });
+  nextBtn.addEventListener('click', e => { e.stopPropagation(); advance(); });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); advance(); }
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp'  || e.key === 'Backspace') { e.preventDefault(); retreat(); }
+  });
+
+  document.getElementById('deck').addEventListener('click', e => {
+    if (e.target.closest('.slide-nav')) return;
+    e.clientX > window.innerWidth / 2 ? advance() : retreat();
+  });
+
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) { diff > 0 ? advance() : retreat(); }
+  }, { passive: true });
+
+  goto(0);
+</script>
+</body>
+</html>
